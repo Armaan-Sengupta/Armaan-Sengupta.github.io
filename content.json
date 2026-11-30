@@ -1296,13 +1296,6 @@
     },
     {
      "type": "image",
-     "src": "media/gallery/ftc/award.webp",
-     "caption": "Presenting the robot at an awards event",
-     "w": 721,
-     "h": 776
-    },
-    {
-     "type": "image",
      "src": "media/gallery/ftc/vex-robot.webp",
      "caption": "VEX EDR robot with the DiscoBots",
      "w": 1078,

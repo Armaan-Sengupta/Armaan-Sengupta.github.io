@@ -163,13 +163,6 @@
  ],
  "images": [
   {
-   "id": "armaan_portrait_highres",
-   "file": "img/armaan_portrait_highres.webp",
-   "w": 1600,
-   "h": 1200,
-   "description": "Casual selfie of Armaan smiling in front of a robot/demo setup."
-  },
-  {
    "id": "automated_tolerance_inspection",
    "file": "img/automated_tolerance_inspection.webp",
    "w": 690,
@@ -203,13 +196,6 @@
    "w": 710,
    "h": 440,
    "description": "Render of the FTC 16397 robot with green flywheel/intake mechanisms and purple side panels."
-  },
-  {
-   "id": "ftc_robot_award_action",
-   "file": "img/ftc_robot_award_action.webp",
-   "w": 721,
-   "h": 776,
-   "description": "Armaan in a team shirt presenting the FTC robot at a judging table."
   },
   {
    "id": "ftc_sim_banner",
@@ -406,13 +392,6 @@
    "w": 565,
    "h": 773,
    "description": "Free-body diagram of a link pivoting about O with labelled forces and moments (not a Simscape block)."
-  },
-  {
-   "id": "armaan_portrait_formal",
-   "file": "img/armaan_portrait_formal.webp",
-   "w": 1600,
-   "h": 1600,
-   "description": "Formal portrait of Armaan in a maroon suit on black (not a clamping hub)."
   },
   {
    "id": "tesla_lighting_vehicles",
