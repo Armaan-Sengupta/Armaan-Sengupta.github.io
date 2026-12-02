@@ -28,6 +28,8 @@ p,li{color:var(--fg-2)}
 .gallery h2{grid-column:1/-1;margin-bottom:0}
 figure{margin:0}figure img,figure video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg-2)}
 figcaption{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+figcaption a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(242,239,233,.3);text-underline-offset:3px}
+figcaption a:hover{text-decoration-color:var(--fg)}
 .yt{position:relative;display:block}.yt span{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .doc{grid-column:1/-1;margin:0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0}

@@ -99,8 +99,13 @@ const foot = `<footer><a href="/">armaansengupta.ca</a><span>© ${new Date().get
 `;
 const person = { '@type': 'Person', name: NAME, url: ORIGIN + '/' };
 
+function captionHTML(g) {
+  let html = esc(g.caption || '');
+  for (const [text, href] of g.captionLinks || []) html = html.replace(esc(text), `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`);
+  return html;
+}
 function media(g, title) {
-  const cap = g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : '';
+  const cap = g.caption ? `<figcaption>${captionHTML(g)}</figcaption>` : '';
   if (g.type === 'image') return `<figure><img loading="lazy" src="${abs(g.src)}" alt="${esc(g.caption || title)}">${cap}</figure>`;
   if (g.type === 'video') return `<figure><video controls muted playsinline preload="none"${g.poster ? ` poster="${abs(g.poster)}"` : ''} src="${abs(g.src)}"></video>${cap}</figure>`;
   if (g.type === 'youtube') return `<figure><a class="yt" href="https://www.youtube.com/watch?v=${esc(g.src)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(g.src)}/hqdefault.jpg" alt="${esc(g.caption || title)} (YouTube)"><span>▶</span></a>${cap}</figure>`;

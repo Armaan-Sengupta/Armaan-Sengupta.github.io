@@ -220,6 +220,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .pop-hero .pop-stage{margin:0}
 .pop-stage video,.pop-stage iframe,.box video,.box iframe{background:#000;object-fit:contain;border:0}
 .pop-hero figcaption,.pop-top figcaption,.tile figcaption{color:var(--mute);font-size:12.5px;margin-top:7px;line-height:1.4}
+.pop-hero figcaption a,.pop-top figcaption a,.tile figcaption a,.lb-cap a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(242,239,233,.3);text-underline-offset:3px;cursor:pointer}
+.pop-hero figcaption a:hover,.pop-top figcaption a:hover,.tile figcaption a:hover,.lb-cap a:hover{text-decoration-color:var(--fg)}
 .pop-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-bottom:34px}
 .pop-top figure,.pop-hero{margin-left:0;margin-right:0}
 .box{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line)}

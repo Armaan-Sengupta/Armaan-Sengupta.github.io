@@ -177,8 +177,14 @@ const pop = $('#pop'), popBody = $('#pop-body'), lightbox = $('#lightbox');
 let lastFocus = null, popId = null;
 const ytThumb = (id) => `https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg`;
 const isVid = (g) => ['video', 'youtube', 'vimeo'].includes(g.type);
-const lbData = (g) => esc(JSON.stringify({ type: g.type || 'image', src: g.src, caption: g.caption || '' }));
-const cap = (g) => (g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : '');
+const lbData = (g) => esc(JSON.stringify({ type: g.type || 'image', src: g.src, caption: g.caption || '', ...(g.captionLinks ? { captionLinks: g.captionLinks } : {}) }));
+// caption text stays escaped; a listed phrase becomes a link that opens on its own
+const captionHTML = (caption, links) => {
+  let html = esc(caption || '');
+  for (const [text, href] of links || []) html = html.replace(esc(text), `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`);
+  return html;
+};
+const cap = (g) => (g.caption ? `<figcaption>${captionHTML(g.caption, g.captionLinks)}</figcaption>` : '');
 // full size, plays in place
 function mediaBox(g, title) {
   if (g.type === 'video') return `<video controls playsinline preload="metadata" ${g.poster ? `poster="${g.poster}"` : ''} src="${g.src}"></video>`;
@@ -199,7 +205,7 @@ function openLightbox(g) {
     : g.type === 'youtube' ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(g.src)}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
     : g.type === 'vimeo' ? `<iframe src="https://player.vimeo.com/video/${esc(g.src)}?dnt=1&autoplay=1" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>`
     : `<img src="${g.src}" alt="${esc(g.caption)}">`;
-  $('.lb-cap', lightbox).textContent = g.caption || '';
+  $('.lb-cap', lightbox).innerHTML = captionHTML(g.caption, g.captionLinks);
   lightbox.hidden = false;
 }
 function closeLightbox() { lightbox.hidden = true; $('.lb-media', lightbox).innerHTML = ''; }
@@ -264,6 +270,8 @@ function closePop({ push = true } = {}) {
   lastFocus && lastFocus.focus({ preventScroll: true }); lastFocus = null;
 }
 document.addEventListener('click', (e) => {
+  // a caption link opens its own tab; it neither opens nor dismisses the lightbox
+  if (e.target.closest('figcaption a, .lb-cap a')) return;
   if (!lightbox.hidden) { if (e.target.closest('.close') || !e.target.closest('.lb-media > *')) closeLightbox(); return; }
   const o = e.target.closest('[data-open]');
   if (o) { e.preventDefault(); lastFocus = o; openPop(o.dataset.open); return; }
