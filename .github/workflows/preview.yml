@@ -1,0 +1,157 @@
+# Pull-request previews. Production stays on .github/workflows/pages.yml (GitHub Pages from main).
+#
+# A gh-pages subpath preview (rossjrw/pr-preview-action) needs Pages set to "Deploy from a branch".
+# This site publishes with actions/deploy-pages, and switching that source would replace the production
+# deploy. The built site also uses root-absolute URLs (/grades, <base href="/">), so a subpath preview
+# would 404 its CSS. Cloudflare Pages serves each preview at the root of its own pages.dev hostname,
+# which leaves armaansengupta.ca alone.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions). Neither is invented here:
+#   CLOUDFLARE_API_TOKEN   Account → Cloudflare Pages → Edit
+#   CLOUDFLARE_ACCOUNT_ID  Account ID on the Workers & Pages overview
+# Do not also connect this repository in the Cloudflare Pages Git integration. This workflow uploads
+# pull-request builds only, to project armaansengupta-preview, whose production branch is "production"
+# and is never deployed.
+name: Preview site
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Fork pull requests get no secrets, and their build would run with a token. Same-repository
+    # branches (how changes land here) are the ones that can publish a preview.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+
+      - name: Build
+        if: github.event.action != 'closed'
+        run: node tools/build.mjs
+
+      - name: Keep previews out of search indexes
+        if: github.event.action != 'closed'
+        run: |
+          printf '%s\n' '/*' '  X-Robots-Tag: noindex' > _site/_headers
+
+      - name: Check Cloudflare secrets
+        id: cf
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Preview not published. Add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then re-run this workflow."
+          fi
+
+      - name: Ensure preview project
+        if: steps.cf.outputs.ready == 'true' && github.event.action != 'closed'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if npx --yes wrangler@4 pages project list | grep -F 'armaansengupta-preview'; then
+            echo "Pages project already exists"
+          else
+            npx --yes wrangler@4 pages project create armaansengupta-preview --production-branch=production
+          fi
+
+      - name: Deploy preview
+        id: deploy
+        if: steps.cf.outputs.ready == 'true' && github.event.action != 'closed'
+        uses: cloudflare/wrangler-action@v3.14.1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages deploy _site --project-name=armaansengupta-preview --branch=pr-${{ github.event.pull_request.number }} --commit-dirty --commit-hash=${{ github.sha }}
+
+      - name: Comment with the preview link
+        if: github.event.action != 'closed' || steps.cf.outputs.ready == 'true'
+        uses: actions/github-script@v7
+        env:
+          READY: ${{ steps.cf.outputs.ready }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}
+        with:
+          script: |
+            const marker = '<!-- site-preview -->';
+            const ready = process.env.READY === 'true';
+            const url = (process.env.PREVIEW_URL || '').trim();
+            const closed = context.payload.action === 'closed';
+            const sha = context.sha.slice(0, 7);
+            const lines = [marker];
+            if (!ready) {
+              lines.push(
+                '### Preview needs a Cloudflare token',
+                '',
+                'The site built, and production on `main` is unchanged. A live preview is posted here once two repository secrets exist.',
+                '',
+                '1. Create a free [Cloudflare](https://dash.cloudflare.com/sign-up) account if you do not have one.',
+                '2. Copy the **Account ID** from the Workers & Pages overview.',
+                '3. Create an API token: My Profile → API Tokens → Create Token → Custom token.',
+                '   - Permission: **Account → Cloudflare Pages → Edit**',
+                '4. In this repository: Settings → Secrets and variables → Actions → New repository secret.',
+                '   - `CLOUDFLARE_API_TOKEN` — the token',
+                '   - `CLOUDFLARE_ACCOUNT_ID` — the account id',
+                '5. Re-run the **Preview site** workflow on this pull request.',
+                '',
+                'Do not connect this repository under Cloudflare Pages → Git. This workflow uploads pull-request builds only, into a project named `armaansengupta-preview`. Its production branch is `production`, which is never deployed, so the pages.dev production hostname stays empty. [armaansengupta.ca](https://www.armaansengupta.ca) keeps deploying from `main` through GitHub Pages.'
+              );
+            } else if (closed) {
+              lines.push('This pull request is closed, so the preview is no longer updated.');
+              if (url) lines.push('', 'Last preview: ' + url);
+            } else if (!url) {
+              lines.push('The preview deploy finished, but Wrangler did not report a URL. The log for the Preview site workflow has the detail.');
+            } else {
+              lines.push(
+                '### Preview',
+                '',
+                '**' + url + '**',
+                '',
+                'This is the build from this pull request. [armaansengupta.ca](https://www.armaansengupta.ca) changes only when this merges to `main`.',
+                '',
+                'Commit `' + sha + '`.'
+              );
+            }
+            const body = lines.join('\n') + '\n';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100
+            });
+            const existing = comments.find((c) => c.user && c.user.login === 'github-actions[bot]' && c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
