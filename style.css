@@ -217,6 +217,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .links a:hover{color:var(--fg);border-color:var(--fg)}
 @media(max-width:760px){.pop-text{grid-template-columns:1fr}}
 .pop-hero{margin:4px 0 26px}
+.pop-hero:has(.pop-stage:empty){display:none}
 .pop-hero .pop-stage{margin:0}
 .pop-stage video,.pop-stage iframe,.box video,.box iframe{background:#000;object-fit:contain;border:0}
 .pop-hero figcaption,.pop-top figcaption,.tile figcaption{color:var(--mute);font-size:12.5px;margin-top:7px;line-height:1.4}

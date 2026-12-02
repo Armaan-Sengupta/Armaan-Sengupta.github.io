@@ -131,6 +131,7 @@ export const chapters = [
 
 // grid cards. media: one of {el}, {lottie} (scrubbed by scroll position), {video}, {img}
 export const cards = [
+  { id: 'foosbot', date: '2026', title: 'FoosBot', kicker: 'Capstone · 2-DoF foosball', blurb: 'An autonomous foosball table, still early: MuJoCo and Gymnasium training, rotary and linear motor sizing, SolidWorks, and ball tracking on an In-Sight 3801M.', media: {} },
   { id: 'platform', date: 'Dec 2025', title: 'Stewart Platform', kicker: 'MTE 380 · Team of five', blurb: 'Led the mechanical, electrical, software and firmware design of a ball balancer that finds a 538 g steel ball from the moment it produces on a force-torque sensor.', media: { video: 'media/stewart-demo.mp4' } },
   { id: 'airbrakes', date: 'Dec 2024', title: 'Rocket Airbrakes', kicker: 'Waterloo Rocketry', blurb: 'Designed the cam mechanism that drives three panels from one servo, and co-wrote the firmware that steers Borealis to its target apogee.', media: { video: 'media/airbrakes/irl/actuation-1.mp4' } },
   { id: 'measurement', date: 'Dec 2023', title: 'Automated Measurement System', kicker: 'Team project', blurb: 'Led the firmware for a station that measures parts to 0.3 mm, including a custom 2-wire protocol to the VEX brain.', media: { scrub: 'media/lottie/measurement-device.mp4' } },
@@ -141,6 +142,7 @@ export const cards = [
   { id: 'beam-balancer', date: '2025', title: 'Beam Balancer', kicker: 'Personal · 2025', blurb: 'Took a 1-D ball balancer from linkage design to working firmware in two weeks.', media: { video: 'media/beam-balancer.mp4' } },
   { id: 'segway', date: 'Apr 2025', title: 'Segway Dynamics', kicker: 'Year 3 · Modelling', blurb: 'Derived the equations of motion for a human transporter by hand and checked them in Simulink against SimulationX.', media: { el: EL.segRide } },
   { id: 'gantry', date: '2025', title: 'Two-Axis Gantry', kicker: 'Year 3 · STM32', blurb: 'Wrote the STM32 firmware: interrupt-driven endstops, homing, UART positioning and an ADC-characterized pot.', media: { el: EL.gantry } },
+  { id: 'smartruler', date: '2025', title: 'Smart Ruler', kicker: 'STM32U5 · KiCad', blurb: 'A ruler whose LCD shows the angle it is rotated to. STM32U5A5 firmware, and KiCad schematics for the MCU, IMU, display, buttons, USB and power.', media: {} },
   { id: 'lidar', date: '2023', title: 'LiDAR Point Clouds', kicker: 'Year 1 · Software', blurb: 'Wrote filtering, voxel downsampling and a fast furthest-pair search for millions of points.', media: { el: EL.cloud } },
   { id: 'ftc', date: '2022', title: 'FTC 16397 Robots', kicker: 'Competitive robotics', blurb: 'All software, solo. Control Award at the Asia Pacific Open Championship.', media: { video: 'media/ftc-robot.mp4' } },
   { id: 'ri3d', date: 'Jan 2024', title: 'Robot in 3 Days', kicker: 'UW REACT · FRC', blurb: 'Organized the event and built a ring-launching robot in 48 hours with five people.', media: { img: 'https://i.ytimg.com/vi/qqqrSge0pF4/hqdefault.jpg' } },
@@ -151,6 +153,21 @@ export const cards = [
 
 // details shown in the popup for any project (chapters and cards). Gallery comes from content.json too.
 export const details = {
+  foosbot: {
+    body: [
+      "A capstone autonomous foosball table, two degrees of freedom on the rods, and still the beginning of the machine. The architecture splits it into simulation, perception, high-level control, real-time embedded control, and the electromechanical plant. Motors, drivers and the power electronics are marked as still to be chosen.",
+      "The simulator is a MuJoCo Gymnasium environment, trained with PPO and SAC through Stable-Baselines3, including a one-rod curriculum. Next to it is a real-interface package for actuator and sensor APIs, domain randomization and latency, the path toward sim-to-real. Two scripts size the spin gearbox and the linear axis. The rotary script sweeps ratios for a 90° stroke and plots impact speed against a 40 rad/s line.",
+      "Ball position comes from an In-Sight 3801M job. One script turns a clip of play into mono 1440×1080 frames for the camera emulator, and another logs the job's TCP stream, count, x, y, found and blob count, to a CSV. The table, the rung actuator and the camera mount are SolidWorks, stored with Git LFS."
+    ],
+    chips: ['Python', 'MuJoCo', 'Gymnasium', 'PPO · SAC', 'OpenCV', 'SolidWorks', 'In-Sight']
+  },
+  smartruler: {
+    body: [
+      "A ruler that shows, on a digital LCD, the angle it has been rotated to. The firmware is an STM32CubeIDE project for an STM32U5A5. The KiCad schematics are separate sheets for the MCU, an IMU, the display, buttons, USB and power."
+    ],
+    chips: ['C', 'STM32U5', 'KiCad'],
+    links: [['Code', 'https://github.com/Armaan-Sengupta/SmartRuler']]
+  },
   platform: { hero: 'CxzUW5jrmIc', gallery: [
       { type: 'video', src: 'media/stewart-assembly.mp4', poster: 'media/stewart-assembly.jpg', caption: 'Assembly timelapse' },
       { type: 'video', src: 'media/stewart-setup.mp4', poster: 'media/stewart-setup.jpg', caption: 'Desk setup with live ball-position and kinematics plots' },
@@ -349,21 +366,21 @@ export const details = {
 
 export const uses = [
   ['neuralink', 'Neuralink · implant firmware'], ['tesla', 'Tesla · vehicle lighting'], ['ixana', 'Ixana · wearable video'], ['magna', 'Magna · crack detection'],
-  ['fyelabs', 'FYELABS · truck safety'], ['airbrakes', 'Waterloo Rocketry · airbrakes'], ['ripl', 'RIPL · contact localization'], ['platform', 'Stewart platform'],
+  ['fyelabs', 'FYELABS · truck safety'], ['airbrakes', 'Waterloo Rocketry · airbrakes'], ['ripl', 'RIPL · contact localization'], ['foosbot', 'FoosBot · autonomous foosball'], ['platform', 'Stewart platform'],
   ['measurement', 'Automated measurement system'], ['beam-balancer', 'Beam balancer'], ['segway', 'Segway dynamics'], ['lidar', 'LiDAR point clouds'],
-  ['gantry', 'Two-axis gantry'], ['clamping-hub', 'Clamping hub'], ['ftc', 'FTC 16397']
+  ['gantry', 'Two-axis gantry'], ['smartruler', 'Smart ruler · angle display'], ['clamping-hub', 'Clamping hub'], ['ftc', 'FTC 16397']
 ];
 
 export const skills = {
   'Languages': {
-    'C': ['neuralink', 'tesla', 'airbrakes', 'platform', 'measurement', 'beam-balancer', 'gantry'],
+    'C': ['neuralink', 'tesla', 'airbrakes', 'platform', 'measurement', 'beam-balancer', 'gantry', 'smartruler'],
     'C++': ['ixana', 'fyelabs', 'measurement'],
     'Rust': ['neuralink'],
-    'Python': ['tesla', 'magna', 'fyelabs', 'ixana', 'ripl', 'platform', 'measurement', 'beam-balancer', 'segway', 'lidar'],
+    'Python': ['tesla', 'magna', 'fyelabs', 'ixana', 'ripl', 'foosbot', 'platform', 'measurement', 'beam-balancer', 'segway', 'lidar'],
     'MATLAB': ['segway', 'platform'], 'Java': ['ftc']
   },
   'Embedded': {
-    'ARM Cortex-M': ['neuralink', 'ixana', 'airbrakes', 'gantry'], 'STM32': ['airbrakes', 'gantry'], 'Nordic': ['neuralink', 'ixana'], 'ESP32': ['measurement'],
+    'ARM Cortex-M': ['neuralink', 'ixana', 'airbrakes', 'gantry'], 'STM32': ['airbrakes', 'gantry', 'smartruler'], 'Nordic': ['neuralink', 'ixana'], 'ESP32': ['measurement'],
     'RTOS': ['airbrakes'], 'DMA · interrupts': ['neuralink', 'airbrakes', 'gantry'], 'Device drivers': ['tesla', 'ixana', 'neuralink'],
     'Hardware bring-up': ['tesla', 'neuralink', 'ixana'], 'FPGA': ['ixana']
   },
@@ -372,12 +389,12 @@ export const skills = {
     'MIPI DSI': ['ixana'], 'MQTT': ['magna', 'fyelabs'], 'Protobuf': ['neuralink']
   },
   'Hardware & CAD': {
-    'PCB design': ['airbrakes', 'fyelabs', 'tesla'], 'SolidWorks': ['airbrakes', 'fyelabs', 'beam-balancer', 'clamping-hub', 'platform'],
+    'PCB design': ['airbrakes', 'fyelabs', 'tesla', 'smartruler'], 'SolidWorks': ['airbrakes', 'fyelabs', 'beam-balancer', 'clamping-hub', 'platform', 'foosbot'],
     'FEA · CFD': ['airbrakes', 'clamping-hub']
   },
   'Controls & Robotics': {
     'PID control': ['airbrakes', 'platform', 'beam-balancer', 'ftc'], 'State estimation': ['airbrakes', 'platform'], 'Kinematics': ['platform', 'ripl'],
-    'Simulink': ['platform', 'segway'], 'ROS 2': ['ripl'], 'Computer vision': ['platform', 'measurement', 'beam-balancer'], 'Signal processing': ['magna', 'fyelabs']
+    'Simulink': ['platform', 'segway'], 'ROS 2': ['ripl'], 'Computer vision': ['platform', 'measurement', 'beam-balancer', 'foosbot'], 'Signal processing': ['magna', 'fyelabs']
   },
   'Testing & tools': {
     'Git': ['neuralink', 'tesla', 'ixana', 'platform'], 'SIL · HIL testing': ['tesla', 'ixana', 'fyelabs'], 'SQL': ['magna']

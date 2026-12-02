@@ -1348,6 +1348,47 @@
      "caption": "Robotics innovations and outreach"
     }
    ]
+  },
+  {
+   "id": "foosbot",
+   "title": "FoosBot",
+   "org": "Capstone · 2-DoF foosball",
+   "dates": "2026",
+   "start": "2026-10",
+   "flow": "personal",
+   "kind": "card",
+   "summary": "An autonomous foosball table, still early: MuJoCo and Gymnasium training, rotary and linear motor sizing, SolidWorks, and ball tracking on an In-Sight 3801M.",
+   "bullets": [
+    "MuJoCo Gymnasium environment, PPO and SAC training, and a one-rod curriculum",
+    "Rotary and linear motor-sizing scripts; the rotary sweep is a 90° stroke against a 40 rad/s line",
+    "In-Sight 3801M ball tracking: emulator frames, and the job's TCP results logged to CSV",
+    "SolidWorks for the table, rung actuator and camera mount, stored with Git LFS",
+    "Motors, drivers and power electronics are still marked to be chosen"
+   ],
+   "links": [],
+   "gallery": []
+  },
+  {
+   "id": "smartruler",
+   "title": "Smart Ruler",
+   "org": "STM32U5 · KiCad",
+   "dates": "2025",
+   "start": "2025-06",
+   "flow": "personal",
+   "kind": "card",
+   "summary": "A ruler whose LCD shows the angle it is rotated to. STM32U5A5 firmware, and KiCad schematics for the MCU, IMU, display, buttons, USB and power.",
+   "bullets": [
+    "STM32CubeIDE firmware for an STM32U5A5",
+    "KiCad sheets for the MCU, IMU, display, buttons, USB and power",
+    "The LCD is there to show the angle the ruler is rotated to"
+   ],
+   "links": [
+    {
+     "label": "Code (GitHub)",
+     "href": "https://github.com/Armaan-Sengupta/SmartRuler"
+    }
+   ],
+   "gallery": []
   }
  ]
 }
