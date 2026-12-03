@@ -252,9 +252,6 @@ export const details = {
     links: [['Code', 'https://github.com/Armaan-Sengupta/MTE-351-Code']]
   },
   neuralink: { gallery: [
-      { type: 'video', src: 'elements/neuralink/media/neural-journey.mp4', poster: 'elements/neuralink/media/neural-journey.jpg', caption: 'From implant to perceived image. This is an artistic rendering, not official Neuralink material, and does not indicate product fidelity.' },
-      { type: 'image', src: 'elements/neuralink/media/neural-implant-cutaway.jpg', caption: 'Cut-away implant and thread exit. This is an artistic rendering, not official Neuralink material, and does not indicate product fidelity.' },
-      { type: 'image', src: 'elements/neuralink/media/neural-signals.jpg', caption: 'Stimulation pulses travelling to the electrode contacts. This is an artistic rendering, not official Neuralink material, and does not indicate product fidelity.' },
       { type: 'image', src: 'media/img/neuralink_blindsight_simulation.webp', caption: 'Real simulated image of how blindsight might look (taken from Neuralink public post).', captionLinks: [['Neuralink public post', 'https://lnkd.in/p/gFnzinSV']] }
     ],
     body: ["Blindsight is Neuralink's visual prosthesis, which aims to give people who are blind a form of sight by stimulating the brain through an implant. I worked on the firmware that does the stimulating.",
