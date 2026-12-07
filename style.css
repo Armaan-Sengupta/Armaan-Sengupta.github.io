@@ -187,7 +187,7 @@ section.wrap{padding-top:clamp(96px,14vh,160px)}
 .contact h2{font:500 clamp(44px,8vw,120px)/.95 var(--display);letter-spacing:-.045em;margin:18px 0 40px}
 .contact h2 a{color:var(--fg-2);border-bottom:2px solid var(--line-2)}
 .contact h2 a:hover{color:var(--fg)}
-.grid2{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:12px 36px;color:var(--fg-2)}
+.grid2{display:grid;grid-template-columns:repeat(6,auto);justify-content:start;gap:12px 36px;color:var(--fg-2)}
 .grid2 a:hover{color:var(--fg)}
 @media(max-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--gutter);border-top:1px solid var(--line);color:var(--mute)}
