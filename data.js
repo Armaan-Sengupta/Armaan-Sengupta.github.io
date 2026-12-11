@@ -72,7 +72,7 @@ export const chapters = [
     id: 'neuralink', flow: 'professional', mono: true, seq: true,
     org: 'California', logo: ['media/logos/neuralink.svg', 1.0], dates: 'Jan – Aug 2026',
     title: 'Neuralink', role: 'Implant Firmware & Embedded Systems Intern · Stimulation – Blindsight',
-    points: ['Wrote stimulation implant firmware coordinating waveforms and sampling for 3k+ electrodes', 'Architected the app-to-ASIC stack for Blindsight', 'Cut registration time per trial by about 97%'],
+    points: ['Wrote stimulation implant firmware coordinating waveforms and sampling for thousands of electrodes', 'Architected the app-to-ASIC stack for Blindsight', 'Cut registration time per trial by about 97%'],
     views: [
       { id: 'implant', label: 'Implant', el: EL.neural, progress: 'chapter', len: 1 },
       { id: 'threads', label: 'Threads', el: EL.neural, progress: 'chapter', len: 1 },
@@ -255,7 +255,7 @@ export const details = {
       { type: 'image', src: 'media/img/neuralink_blindsight_simulation.webp', caption: 'Real simulated image of how blindsight might look (taken from Neuralink public post).', captionLinks: [['Neuralink public post', 'https://lnkd.in/p/gFnzinSV']] }
     ],
     body: ["Blindsight is Neuralink's visual prosthesis, which aims to give people who are blind a form of sight by stimulating the brain through an implant. I worked on the firmware that does the stimulating.",
-      "I led firmware for a 1st-gen neural stimulation implant: interrupt-driven, DMA-fed, high-throughput code coordinating waveforms and sampling for 3k+ electrodes, in Rust and C. I also architected the full app-to-ASIC stack for Blindsight.",
+      "I led firmware for a 1st-gen neural stimulation implant: interrupt-driven, DMA-fed, high-throughput code coordinating waveforms and sampling for thousands of electrodes, in Rust and C. I also architected the full app-to-ASIC stack for Blindsight.",
       "I cut registration time per trial by about 97%, which made the stimulation safety study feasible on schedule and met the FDA submission deadline, and brought up impedance and calibration so chips could self-test, unblocking the production line."],
     chips: ['Rust', 'C', 'ARM', 'Nordic', 'DMA', 'Interrupts', 'ASIC bring-up', 'Protobuf'], links: [['Blindsight', 'https://neuralink.com/trials/visual-prosthesis/']]
   },
