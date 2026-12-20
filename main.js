@@ -303,7 +303,7 @@ addEventListener('hashchange', routeHash);
 const skRoot = $('#skills-root'), skCanvas = $('canvas', skRoot), skCtx = skCanvas.getContext('2d');
 $('#sk-groups').innerHTML = Object.entries(skills).map(([g, items]) => `
   <div class="sk-group"><span class="mono">${esc(g)}</span><div class="sk-list">${Object.keys(items).map((s) => `<button class="sk" data-g="${esc(g)}">${esc(s)}</button>`).join('')}</div></div>`).join('');
-$('#sk-uses').innerHTML = uses.map(([id, label]) => `<li data-u="${id}"><button data-open="${id}"><span>${esc(label)}</span><span aria-hidden="true">→</span></button></li>`).join('');
+$('#sk-uses').innerHTML = uses.map(([id, label]) => `<li data-u="${id}"><a href="${pagePath(id)}" data-open="${id}"><span>${esc(label)}</span><span aria-hidden="true">→</span></a></li>`).join('');
 let skActive = null, skAnim = 0, skRaf = 0;
 function drawLinks() {
   const r = skRoot.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2);
@@ -353,7 +353,7 @@ $$('.sk').forEach((b) => b.addEventListener('click', () => {
   if (again) return;
   b.classList.add('tapped');
   const box = document.createElement('div'); box.className = 'sk-tap';
-  box.innerHTML = skills[b.dataset.g][b.textContent].map((id) => `<button data-open="${id}">${esc(useLabel.get(id) || id)} <span aria-hidden="true">→</span></button>`).join('');
+  box.innerHTML = skills[b.dataset.g][b.textContent].map((id) => `<a href="${pagePath(id)}" data-open="${id}">${esc(useLabel.get(id) || id)} <span aria-hidden="true">→</span></a>`).join('');
   b.closest('.sk-group').append(box);
 }));
 

@@ -81,12 +81,12 @@ export function buildChapter(ch) {
         ${ch.role ? `<p class="role">${esc(ch.role)}</p>` : ''}
         <ul class="points">${ch.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
         <div class="ch-actions">
-          <a class="btn" href="${pagePath(ch.id)}" data-open="${ch.id}">Details <span aria-hidden="true">→</span></a>
+          <a class="btn" href="${pagePath(ch.id)}" data-open="${ch.id}" aria-label="View ${esc(ch.title)} project details">Details <span aria-hidden="true">→</span></a>
           ${ch.more ? `<a class="btn ghost" href="${ch.more[1]}" target="_blank" rel="noopener">${esc(ch.more[0])} ↗</a>` : ''}
         </div>
       </div>
       <div class="ch-stage">
-        <div class="frame"><div class="layers"><img class="ph" alt="" decoding="async"></div><span class="hint mono"></span>${ch.hero ? `<a class="btn hero-more" href="${pagePath(ch.id)}" data-open="${ch.id}">Details <span aria-hidden="true">→</span></a>` : ''}</div>
+        <div class="frame"><div class="layers"><img class="ph" alt="" decoding="async"></div><span class="hint mono"></span>${ch.hero ? `<a class="btn hero-more" href="${pagePath(ch.id)}" data-open="${ch.id}" aria-label="View ${esc(ch.title)} project details">Details <span aria-hidden="true">→</span></a>` : ''}</div>
         <div class="ch-tabs mono" role="tablist">${ch.views.map((v, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><span>${esc(v.label)}</span><i><b></b></i></button>`).join('')}</div>
         ${ch.disclaimer ? `<p class="disclaimer mono">${esc(ch.disclaimer)}</p>` : ''}
       </div>
@@ -120,7 +120,7 @@ export function buildSequence(ch) {
   det.innerHTML = `
     <ul class="points">${ch.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
     <div class="ch-actions">
-      <a class="btn" href="${pagePath(ch.id)}" data-open="${ch.id}">Details <span aria-hidden="true">→</span></a>
+      <a class="btn" href="${pagePath(ch.id)}" data-open="${ch.id}" aria-label="View ${esc(ch.title)} project details">Details <span aria-hidden="true">→</span></a>
       ${ch.more ? `<a class="btn ghost" href="${ch.more[1]}" target="_blank" rel="noopener">${esc(ch.more[0])} ↗</a>` : ''}
     </div>`;
   wrap.append(det);

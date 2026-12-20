@@ -176,7 +176,7 @@ section.wrap{padding-top:clamp(96px,14vh,160px)}
 .sk.dim{opacity:.3}
 .uses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);position:relative;z-index:1}
 .uses li{border-bottom:1px solid var(--line);color:var(--faint);transition:color .25s,padding .3s var(--ease)}
-.uses li button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0}
+.uses li a{display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0}
 .uses li span:last-child{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .uses li.on{color:var(--fg);padding-left:10px}
 .skills.idle .uses li{color:var(--fg-2)}
@@ -340,7 +340,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .sk.dim{opacity:1}
   .sk.tapped{background:var(--fg);color:var(--bg);border-color:var(--fg)}
   .sk-tap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px;border-radius:14px;background:var(--bg-3)}
-  .sk-tap button{padding:9px 13px;border-radius:999px;background:var(--bg);color:var(--fg);font-size:14px}
+  .sk-tap a{padding:9px 13px;border-radius:999px;background:var(--bg);color:var(--fg);font-size:14px}
 }
 /* the end of the page: Borealis nose first into the bottom edge, behind the contact text, leaning off the side so
    only the nose cone shows; same scale it flew at (body about 9.5vw) */
