@@ -323,6 +323,15 @@ ${imgDim ? `<meta property="og:image:width" content="${imgDim.w}">\n<meta proper
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/project.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RHLJPBEQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6RHLJPBEQP');
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><span class="dot"></span>${NAME}</a><nav aria-label="Primary"><a href="/#projects">All projects</a><a href="/#contact">Contact</a></nav></header>
