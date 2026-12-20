@@ -62,7 +62,7 @@ const SEO = {
     teaser: 'Real-time stamping die crack detection with strain gauges, MQTT, PostgreSQL and a 500 Hz PLC buffer.'
   },
   fyelabs: {
-    title: 'FYELABS · Robotics & Embedded Intern · Armaan Sengupta',
+    title: 'FYELABS LiDAR Safety & Enclosure Project · Armaan Sengupta',
     desc: 'FYELABS robotics and embedded internship: garbage truck safety with C++ LiDAR dust filtering, LoRa HMI PCB and 100+ part enclosure design and build photos.',
     teaser: 'Garbage truck safety system with C++ LiDAR dust filtering, LoRa HMI PCB and 100+ part enclosure.'
   },
@@ -137,7 +137,7 @@ const SEO = {
 const RELATED_HINTS = {
   platform: ['beam-balancer', 'segway', 'ripl'],
   'beam-balancer': ['platform', 'gantry', 'measurement'],
-  airbrakes: ['neuralink', 'tesla', 'gantry'],
+  airbrakes: ['platform', 'neuralink', 'tesla'],
   fyelabs: ['lidar', 'magna', 'ixana'],
   lidar: ['fyelabs', 'magna', 'ripl'],
   'clamping-hub': ['tank-tread', 'radial-engine', 'platform'],
@@ -449,7 +449,8 @@ if (ldMatch) {
         '@type': 'ListItem',
         position: idx + 1,
         name: it.title,
-        url: ORIGIN + pagePath(it.id)
+        url: ORIGIN + pagePath(it.id),
+        description: it.teaser
       }))
     });
     home = home.replace(ldMatch[0], () => `<script type="application/ld+json">${JSON.stringify(homeLd).replace(/</g, '\\u003c')}</script>`);
@@ -467,8 +468,8 @@ const P = pagePath;
 const OLD = {
   ...Object.fromEntries(['home', 'under-construction', 'about-me', 'education', 'academic-achivment', 'certifications', 'copy-of-activities-and-honors', 'waterloo-class-list'].map((p) => [p, '/'])),
   'contact-me': '/#contact', experience: '/#professional', experiences: '/#professional',
-  'first-year': P('gooseminator'), 'second-year': P('measurement'), 'third-year': P('platform'),
-  ...Object.fromEntries(['projects', 'personal-projects', 'school-projects', 'grade-9', 'grade-10', 'grade-11'].map((p) => [p, '/#projects'])),
+  'first-year': P('gooseminator'), 'second-year': P('measurement'), 'third-year': P('platform'), 'grade-11': P('radial-engine'),
+  ...Object.fromEntries(['projects', 'personal-projects', 'school-projects', 'grade-9', 'grade-10'].map((p) => [p, '/#projects'])),
   skills: '/#skills', 'technlogical-skills': '/#skills',
   ...Object.fromEntries(['robotics', 'leadership', 'leadership-and-volunteering', 'clubs', 'gratitude-letters'].map((p) => [p, '/#volunteering'])),
   resume: '/media/Armaan_Sengupta_Resume.pdf',
